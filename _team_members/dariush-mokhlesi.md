@@ -2,7 +2,7 @@
 member_name: "Dariush Mokhlesi, BS"
 role: "Summer Intern"
 slug: "dariush-mokhlesi"
-photo: "images/team/dariush-mokhlesi.jpeg"
+photo: "images/team/dariush-mokhlesi.jpg"
 title: "Dariush Mokhlesi | Parker Healthcare Allocation Lab"
 description: "Profile of Dariush Mokhlesi at the Parker HCA Lab."
 ---
