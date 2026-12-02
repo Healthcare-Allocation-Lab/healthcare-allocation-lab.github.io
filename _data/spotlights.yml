@@ -75,6 +75,18 @@ spotlights:
   doi: 10.1001/jama.2019.15686
   pmid: '31714985'
   evergreen: true
+- id: heart-candidate-risk-score-2024
+  section: key-publications
+  title: Development and Validation of a Risk Score Predicting Death Without Transplant
+    in Adult Heart Transplant Candidates
+  journal_logo: images/journals/jama.svg
+  abstract: In this registry-based study of US heart transplant candidates, a continuous
+    multivariable allocation score outperformed the 6-status system in rank ordering
+    heart transplant candidates by medical urgency and may be useful for the medical
+    urgency component of heart allocation.
+  citation: Zhang KC, Narang N, et al. JAMA. 2024;331(6):500-509.
+  doi: 10.1001/jama.2023.27029
+  evergreen: true
 - id: adi-heart-transplant
   section: organ-allocation
   title: The Association of Place-Based Disadvantage and Access to Deceased Donor
