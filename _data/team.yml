@@ -70,6 +70,19 @@ postdocs:
     photo: "images/team/hanna-vollbrecht.jpg"
 
 trainees:
+  - name: "Rachel Singer"
+    role: "Undergraduate Trainee"
+    slug: "rachel-singer"
+
+  - name: "Edgard Mercado Arzuaga, BS"
+    role: "Medical Student Trainee"
+    slug: "edgard-mercado-arzuaga"
+
+  - name: "Nico Rinella, MS"
+    role: "Medical Student Trainee"
+    slug: "nico-rinella"
+
+alumni:
   - name: "Kian Mokhlesi, BS"
     role: "Summer Intern | Undergraduate Research Assistant"
     slug: "kian-mokhlesi"
@@ -103,7 +116,6 @@ trainees:
     slug: "christian-ramos"
     photo: "images/team/christian-ramos.jpg"
 
-alumni:
   - name: "Daniel Johnson, MD"
     role: "Fourth Year Medical Student, Pritzker School of Medicine"
     slug: "daniel-johnson"
