@@ -76,6 +76,13 @@ bundle exec jekyll build    # Build to _site/ without serving
   - GitHub OAuth App: "Parker HCA Lab CMS" (in org developer settings)
   - Deploy changes: `cd oauth-proxy && wrangler deploy`
 
+## Website Review Workflow (issues labeled `website-review`)
+Suggested updates from website reviews (new publications, aesthetic fixes, feature ideas) follow this workflow instead of the push-to-`main` default above:
+1. **Review & propose** — Open an issue with labels `website-review` + `awaiting-approval` (+ `enhancement` or `bug`). Body: Summary, Current state (with `file:line` refs), Proposed fix (code-level), Questions, and "How to approve". Mention `@08wparker` for review. Check open and closed issues first to avoid duplicates. New-publication issues include a ready-to-paste `_data/spotlights.yml` entry.
+2. **Approval** — An issue is approved only when GitHub user `08wparker` comments approval (possibly with modifications) or adds the `approved` label themselves. Approvals from anyone else don't count. Apply any requested modifications.
+3. **Implement** — Code the fix on a **branch in this repo** (not a fork), one PR per issue, against `main`. The PR body includes `Closes #N`, a summary, and how it was verified (local Jekyll build + screenshots when possible), and mentions `@08wparker` for review. Then label the issue `pr-open` and remove `awaiting-approval` / `approved`.
+4. **Review & merge** — `@08wparker` reviews the revised site and **merges the PR manually**. Automation never merges, approves, or pushes these changes to `main`. Address requested changes on the PR, then mention `@08wparker` again.
+
 ## How to Edit Content
 
 ### Edit text on a page
