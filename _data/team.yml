@@ -71,15 +71,15 @@ postdocs:
 
 trainees:
   - name: "Rachel Singer"
-    role: "Undergraduate Research Assistant"
+    role: "Undergraduate Research Assistant, University of Chicago"
     slug: "rachel-singer"
 
   - name: "Edgard Mercado Arzuaga, BS"
-    role: "Medical Student"
+    role: "Medical Student, University of Chicago"
     slug: "edgard-mercado-arzuaga"
 
   - name: "Nico Rinella, MS"
-    role: "Medical Student"
+    role: "Medical Student, Loyola University Chicago"
     slug: "nico-rinella"
 
 alumni:
