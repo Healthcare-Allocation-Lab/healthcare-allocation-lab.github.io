@@ -7,7 +7,7 @@
     <img src="{{ include.spotlight.journal_logo | relative_url }}" alt="Journal logo" class="research-spotlight-journal-logo">
     {% endif %}
     <h3>{{ include.spotlight.title }}</h3>
-    <p>{{ include.spotlight.abstract }}</p>
+    {% if include.spotlight.abstract %}<p>{{ include.spotlight.abstract }}</p>{% endif %}
     {% if include.spotlight.citation %}
     <p class="research-spotlight-citation">
       {% if include.spotlight.doi %}

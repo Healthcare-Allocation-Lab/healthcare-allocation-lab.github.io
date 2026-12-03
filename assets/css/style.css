@@ -1159,6 +1159,12 @@ img { max-width: 100%; height: auto; display: block; }
   object-fit: cover;
 }
 
+/* Wide figures: show the whole image instead of cropping */
+.research-spotlight-image--fit {
+  object-fit: contain;
+  background: #fff;
+}
+
 .research-spotlight-content {
   padding: 20px;
 }

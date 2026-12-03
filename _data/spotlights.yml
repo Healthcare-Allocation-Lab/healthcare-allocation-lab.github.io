@@ -1,4 +1,56 @@
 spotlights:
+- id: air-pollution-waitlist-2026
+  section: recent-publications
+  title: The Association of Air Pollution With Death and Deterioration on the United
+    States Transplant Waiting List
+  image: images/spotlights/air_pollution_waitlist.jpg
+  image_fit: fit
+  image_full: images/spotlights/air_pollution_waitlist.jpg
+  journal_logo: images/journals/ajt.svg
+  abstract: In this retrospective cohort study of more than 1 million US transplant
+    candidates listed from 2005 to 2025, higher ZIP code-level exposure to fine particulate
+    matter and nitrogen dioxide was associated with higher rates of death or clinical
+    deterioration on the waiting list. Associations were strongest among heart and
+    lung candidates and inconsistent for liver and kidney candidates, supporting consideration
+    of environmental stressors in organ allocation policy.
+  citation: Graffy PM, White M, et al. Am J Transplant. 2026.
+  doi: 10.1016/j.ajt.2026.11.019
+  pmid: '43103743'
+- id: amyloidosis-hcm-urgency-2026
+  section: recent-publications
+  title: Assessment of Medical Urgency for Heart Transplant in Patients With Cardiac
+    Amyloidosis and Hypertrophic Cardiomyopathy Using a Continuous Risk Score
+  image: images/spotlights/amyloidosis_hcm_status_at_transplant.jpg
+  image_fit: fit
+  image_full: images/spotlights/amyloidosis_hcm_status_at_transplant.jpg
+  journal_logo: images/journals/circulation-hf.svg
+  abstract: In this registry-based study of 26,545 adult heart transplant candidates
+    listed from 2019 to 2024, candidates with cardiac amyloidosis had higher medical
+    urgency as measured by the continuous US-CRS than those with hypertrophic cardiomyopathy
+    and other diagnoses, suggesting the 6-status system under-represents medical acuity
+    for amyloidosis patients. Exceptions at Status 2 were used most often among patients
+    with cardiac amyloidosis and hypertrophic cardiomyopathy, highlighting the need
+    for a continuous risk-based allocation model.
+  citation: Greenstone S, White BM, et al. Circ Heart Fail. 2026:e014710.
+  doi: 10.1161/CIRCHEARTFAILURE.126.014710
+  pmid: '43081678'
+- id: us-crs-exceptions-2026
+  section: recent-publications
+  title: Waitlist Mortality Risk (US-CRS Score) Distribution Among Status 1 and 2
+    Adult Heart Transplant Candidates With Exceptions
+  image: images/spotlights/us_crs_exceptions_status1.jpg
+  image_fit: fit
+  image_full: images/spotlights/us_crs_exceptions_status1.jpg
+  journal_logo: images/journals/jhlt_open.svg
+  abstract: The US-CRS measured waitlist mortality risk as accurately for exception
+    candidates as for non-exception candidates. However, 33% of Status 1 and 41% of
+    Status 2 candidates with exceptions had a US-CRS below 40, compared with 2% and
+    19% of those without exceptions. Allocation priority under the status system does
+    not align with estimated mortality risk, and the misalignment is greater for candidates
+    with exceptions.
+  citation: Fatma N, Patel SS, et al. JHLT Open. 2026;14:100706.
+  doi: 10.1016/j.jhlto.2026.100706
+  pmid: '42999889'
 - id: slow-life-support
   section: crisis-standards
   title: Slow Life Support for Imminently Dying Patients

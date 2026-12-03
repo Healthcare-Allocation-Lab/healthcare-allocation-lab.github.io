@@ -1,0 +1,8 @@
+{% assign spots = site.data.spotlights.spotlights %}
+<div class="research-row-full" id="recent-publications" style="margin-top:48px;">
+  <h2 class="section-title" style="text-align:center;">Recent Publications</h2>
+  <p class="section-subtitle" style="text-align:center;">Latest papers from the lab</p>
+  <div class="research-spotlight-grid">
+    {% for spotlight in spots %}{% if spotlight.section == 'recent-publications' %}{% include spotlight_card.html spotlight=spotlight %}{% endif %}{% endfor %}
+  </div>
+</div>
