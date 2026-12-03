@@ -1,0 +1,113 @@
+# Daily website review — runs Claude Code every morning at 8:00 am Chicago time.
+# The review routine (what Claude does each run) lives in .github/claude/daily-website-review.md.
+# Workflow rules: see "Website Review Workflow" in CLAUDE.md. Claude never merges PRs or pushes to main.
+#
+# One-time setup: add the repo secret ANTHROPIC_API_KEY
+# (Settings -> Secrets and variables -> Actions -> New repository secret).
+
+name: Daily website review
+
+on:
+  schedule:
+    # GitHub cron is UTC-only. Both entries fire; the "time gate" step keeps the one
+    # that equals 8:00 am in Chicago for the current daylight-saving period.
+    - cron: "0 13 * * *" # 8:00 am CDT (mid-March to early November)
+    - cron: "0 14 * * *" # 8:00 am CST (early November to mid-March)
+  workflow_dispatch: # "Run workflow" button on the Actions tab, for manual runs
+
+concurrency:
+  group: daily-website-review
+  cancel-in-progress: false
+
+permissions:
+  contents: write # push fix branches
+  issues: write # create issues, comment, edit labels
+  pull-requests: write # open and update PRs
+  id-token: write
+  actions: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Time gate (8:00 am America/Chicago)
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          offset=$(TZ=America/Chicago date +%z)   # -0500 = CDT, -0600 = CST
+          if { [ "$offset" = "-0500" ] && [ "$SCHEDULE" = "0 13 * * *" ]; } || \
+             { [ "$offset" = "-0600" ] && [ "$SCHEDULE" = "0 14 * * *" ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Not 8 am in Chicago for this trigger ($SCHEDULE, offset $offset); skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          fetch-depth: 0
+
+      - name: Set up Ruby + Jekyll (for local builds of PR changes)
+        if: steps.gate.outputs.run == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Install Playwright (for screenshots of PR changes)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Git identity and main-branch guard
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Refuse any push that targets main (defense in depth; PRs are merged manually by the PI).
+          cat > .git/hooks/pre-push <<'EOF'
+          #!/bin/sh
+          while read local_ref local_sha remote_ref remote_sha; do
+            if [ "$remote_ref" = "refs/heads/main" ]; then
+              echo "pre-push: pushing to main is not allowed from the review job" >&2
+              exit 1
+            fi
+          done
+          exit 0
+          EOF
+          chmod +x .git/hooks/pre-push
+          mkdir -p "$RUNNER_TEMP/review-screenshots"
+
+      - name: Run Claude daily review
+        if: steps.gate.outputs.run == 'true'
+        uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SCREENSHOT_DIR: ${{ runner.temp }}/review-screenshots
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Read .github/claude/daily-website-review.md and CLAUDE.md, then carry out the daily review exactly as described there.
+            Repository: ${{ github.repository }}. Today's date (Chicago): run `TZ=America/Chicago date +%F`.
+            Screenshots go in $SCREENSHOT_DIR; this run's URL (for linking screenshots) is $RUN_URL.
+          claude_args: >-
+            --max-turns 120
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(gh issue:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr list:*),Bash(gh pr comment:*),Bash(gh pr edit:*),Bash(gh pr close:*),Bash(gh pr diff:*),Bash(gh api:*),Bash(gh search:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git fetch:*),Bash(git checkout:*),Bash(git switch:*),Bash(git branch:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git rm:*),Bash(git mv:*),Bash(bundle exec jekyll:*),Bash(curl:*),Bash(python3:*),Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*),Bash(date:*),Bash(sleep:*),Bash(kill:*)"
+            --disallowedTools "Bash(gh pr merge:*),Bash(gh pr review:*),Bash(git push --force:*),Bash(git push -f:*)"
+
+      - name: Upload screenshots
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-screenshots
+          path: ${{ runner.temp }}/review-screenshots
+          if-no-files-found: ignore
+          retention-days: 30
