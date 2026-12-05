@@ -55,8 +55,7 @@ hca_lab_website/
 │   ├── wrangler.toml           # Cloudflare deployment config
 │   └── README.md               # Setup instructions
 ├── .github/
-│   ├── workflows/daily-website-review.yml  # Daily 8 am (Chicago) Claude review job — see Website Review Workflow
-│   └── claude/daily-website-review.md      # Instructions the daily review job follows (edit to change its behavior)
+│   └── claude/daily-website-review.md      # Instructions for the daily 8 am review (local scheduled task) — see Website Review Workflow
 ├── .gitignore                  # Excludes _site/, .jekyll-cache/, Gemfile.lock, .wrangler/, references/
 ├── CLAUDE.md                   # This file
 └── references/                 # Private working docs — excluded from build via _config.yml
@@ -80,7 +79,7 @@ bundle exec jekyll build    # Build to _site/ without serving
   - Deploy changes: `cd oauth-proxy && wrangler deploy`
 
 ## Website Review Workflow (issues labeled `website-review`)
-Suggested updates from website reviews (new publications, aesthetic fixes, feature ideas) — created daily by the GitHub Actions job `.github/workflows/daily-website-review.yml` (needs repo secret `ANTHROPIC_API_KEY`; run manually from the Actions tab) — follow this workflow instead of the push-to-`main` default above:
+Suggested updates from website reviews (new publications, aesthetic fixes, feature ideas) — created daily at 8 am by a local scheduled task in the PI's Claude desktop app, which follows `.github/claude/daily-website-review.md` — follow this workflow instead of the push-to-`main` default above:
 1. **Review & propose** — Open an issue with labels `website-review` + `awaiting-approval` (+ `enhancement` or `bug`). Body: Summary, Current state (with `file:line` refs), Proposed fix (code-level), Questions, and "How to approve". Mention `@08wparker` for review. Check open and closed issues first to avoid duplicates. New-publication issues include a ready-to-paste `_data/spotlights.yml` entry.
 2. **Approval** — An issue is approved only when GitHub user `08wparker` comments approval (possibly with modifications) or adds the `approved` label themselves. Approvals from anyone else don't count. Apply any requested modifications.
 3. **Implement** — Code the fix on a **branch in this repo** (not a fork), one PR per issue, against `main`. The PR body includes `Closes #N`, a summary, and how it was verified (local Jekyll build + screenshots when possible), and mentions `@08wparker` for review. Then label the issue `pr-open` and remove `awaiting-approval` / `approved`.
