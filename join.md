@@ -27,8 +27,7 @@ The HCA Lab seeks MD or PhD post-doctoral fellows with training in healthcare da
 ### External post-doctoral fellowships
 
 1. [The Siegler or Full-time Clinical Medical Ethics fellowships](https://grad.uchicago.edu/fellowship/maclean-center-for-clinical-medical-ethics-fellowships/)
-2. Formal coursework in the [Public Health Sciences](https://health.uchicago.edu/) and throughout the University of Chicago as an at-large graduate student
-3. [Pulmonary and Critical Care Medicine (PCCM) Fellowship](https://pccmfellowship.bsd.uchicago.edu/pccm-research-training/)
+2. [Pulmonary and Critical Care Medicine (PCCM) Fellowship](https://pccmfellowship.bsd.uchicago.edu/pccm-research-training/)
 
 Direct T32 training grant funding is also available for qualified applicants. Fellows will be expected to apply for F or K level awards in the first year of their fellowship. Compensation in the Biological Sciences Division follows the NIH NRSA Stipend scale. Additional information on benefits and being a postdoc in the University of Chicago Biological Sciences Division can be found at [bsdpostdoc.uchicago.edu](https://bsdpostdoc.uchicago.edu).
 
