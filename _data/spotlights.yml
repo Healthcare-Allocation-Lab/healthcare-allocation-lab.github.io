@@ -131,6 +131,9 @@ spotlights:
   section: key-publications
   title: Development and Validation of a Risk Score Predicting Death Without Transplant
     in Adult Heart Transplant Candidates
+  image: images/spotlights/us_crs_auroc.png
+  image_fit: contain
+  image_full: images/spotlights/us_crs_auroc.png
   journal_logo: images/journals/jama.svg
   abstract: In this registry-based study of US heart transplant candidates, a continuous
     multivariable allocation score outperformed the 6-status system in rank ordering
